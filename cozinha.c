@@ -12,25 +12,16 @@ void ler_argumentos(char *argv[],char **nome_ficheiro, int* num_cozinheiros,int*
 	*num_fogoes= atoi(argv[4]);
 }
 
-//Lê do ficheiro e prepara um Array com todos os pedidos e suas informações
-void ler_ficheiro(FILE *f, Pedido fila_pedidos[]) {
-    int i = 0;
-    while (fscanf(f, "%d;%49[^;];%d", &fila_pedidos[i].id_pedido, fila_pedidos[i].prato, &fila_pedidos[i].tempo_confecao) == 3) {
-    	printf("%d ",fila_pedidos[i].id_pedido);
-    	printf("%s ",fila_pedidos[i].prato);
-    	printf("%d\n",fila_pedidos[i].tempo_confecao);
-        i++;
+//Lê do ficheiro e manda um pedido pra fora
+Pedido* ler_ficheiro(FILE *f) {
+    Pedido *pedido= malloc(sizeof(Pedido));
+    if (fscanf(f, "%d;%49[^;];%d", &pedido->id_pedido, pedido->prato, &pedido->tempo_confecao) == 3) {
+    	printf("Pedido lido \n")
     }
-}
-
-//Conta o número de pedidos no ficheiro, e volta o ponteiro do ficheiro a primeira linha
-int contador_de_pedidos(FILE *f){
-	int i=0;
-	while(fscanf(f,"%*d;%*49[^;];%*d")==3){
-		i++;
+    else{
+    	printf("\n Pedido inválido ou terminou");
 	}
-	rewind(f);
-	return i;
+    return pedido;
 }
 
 int main(int argc, char *argv[]) {
@@ -51,11 +42,7 @@ int main(int argc, char *argv[]) {
     perror("Erro ao abrir o ficheiro");
     	return 1;
 	}
-	int tam_array_pedidos= contador_de_pedidos(f);
-	Pedido* fila_pedidos= malloc(sizeof(Pedido)*tam_array_pedidos);
 	
-	ler_ficheiro(f, fila_pedidos);
 	fclose(f);
-	free(fila_pedidos);
 	return 0;
 }

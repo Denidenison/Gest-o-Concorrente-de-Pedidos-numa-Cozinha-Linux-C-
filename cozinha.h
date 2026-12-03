@@ -1,6 +1,6 @@
 #ifndef RECEPCIONISTA_H
 #define RECEPCIONISTA_H
-#Define Max_tam_prato 50
+#define Max_tam_prato 50
 //estrutura de dados para organizar cada pedido
 typedef struct{
 	int id_pedido;
